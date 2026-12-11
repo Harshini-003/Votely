@@ -30,6 +30,11 @@ const AdminDashboard = lazy(() =>
     default: AdminDashboard,
   })),
 )
+const PollComparison = lazy(() =>
+  import('@/features/analytics/poll-comparison').then(({ PollComparison }) => ({
+    default: PollComparison,
+  })),
+)
 const roles = [
   { key: 'user', label: 'User', icon: LayoutDashboard },
   { key: 'creator', label: 'Creator', icon: Vote },
@@ -61,6 +66,7 @@ export function Dashboard() {
   const active = roles.find(({ key }) => key === role) ?? roles[0]
   const [collapsed, setCollapsed] = useState(false)
   const [query, setQuery] = useState('')
+  const [compare, setCompare] = useState(false)
   const [notifications, setNotifications] = useState(false)
   const profile = useRef<HTMLDetailsElement>(null)
   const creator = active.key === 'creator'
@@ -253,6 +259,22 @@ export function Dashboard() {
               )}
             </div>
             {creator && <DraftPreview />}
+            {creator && user && (
+              <>
+                <Button
+                  className="quiet"
+                  aria-expanded={compare}
+                  onClick={() => setCompare(!compare)}
+                >
+                  Compare polls
+                </Button>
+                {compare && (
+                  <Suspense fallback={<Skeleton className="chart-skeleton" />}>
+                    <PollComparison userId={user.id} />
+                  </Suspense>
+                )}
+              </>
+            )}
             {!creator && voterActivities.isError && (
               <p role="alert">Unable to load your voting list.</p>
             )}

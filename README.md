@@ -164,3 +164,7 @@ Configure `VOTELY_AI_ENDPOINT`, `VOTELY_AI_API_KEY`, and `VOTELY_AI_MODEL` for o
 ## Portfolio summary
 
 Built Votely, a full-stack organizational voting platform with transactional ballots, Spring Security authorization, private election workflows, live aggregate updates, and role-based React workspaces.
+
+## Local demonstration data
+
+To generate fictional accounts, polls, and a four-position election with published results, provision an isolated MySQL database named `votely_demo_test`. Set `VOTELY_TEST_DB_URL` and the dedicated account variables in the same terminal, then run `./seed-votely-demo.ps1` from the project root. Run it before starting the app or another Maven build. It runs the existing MySQL integration fixtures and adds records with unique identifiers on each run. Use only this isolated schema when demonstrating the fixture accounts.

@@ -121,3 +121,10 @@ For each phase, append the date, deliverables, commands and results, fixes, and 
 - Edge: verified the landing page, real sign-in for all roles, admin database health, creator election wizard, authorized WebSocket connection on an election results page, and voter history at 390px. The same synthetic election remained available after the application restart. Screenshots are in docs/screenshots.
 - Release assets: workflow YAML and PowerShell syntax parsed. Publication candidate paths were checked against cache and secret exclusion rules and common credential signatures.
 - Remaining: Main MySQL credentials were unavailable. Live provider and SMTP delivery, full browser coverage of every action, an automated Java dependency audit, and the Docker daemon remain unverified. Some requested analytics and notification capabilities are narrower than the full brief, as listed in TASKS.md.
+
+- Release follow-up: Verified the PowerShell launcher on isolated MySQL with both endpoints available. Edge downloaded CSV with the expected aggregate header and PDF with a valid file signature. The demo seed script passed all 14 fixture tests against the isolated schema.
+- GitHub: Initial CI run 48850990026 passed frontend, Java 21, Java 25, and isolated MySQL jobs. The dependency review is configured for pull requests.
+
+- Security follow-up: Updated Jackson, Tomcat, and Log4j to their available patched versions. Re-audited all 80 packaged Maven coordinates against OSV. Only three Spring Framework 6.2.19 advisories remain, each involving server-side rendering components unused by Votely. Details are recorded in SECURITY_PLAN.md.
+- The patched backend passed 18 tests on Java 21 and 18 on JDK 25 with isolated MySQL. Creator poll comparison and the exclusive-choice donut are included in the release build.
+- Final Edge smoke also verified the creator poll comparison, published result chart, local QR generation, CSV/PDF downloads, and authenticated election WebSocket on the patched build. The production entry chunk measured 232.69 kB (75.57 kB gzip), and all 17 frontend tests passed.

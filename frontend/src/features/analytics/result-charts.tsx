@@ -5,6 +5,8 @@ import {
   BarChart,
   CartesianGrid,
   ResponsiveContainer,
+  PieChart,
+  Pie,
   Tooltip,
   XAxis,
   YAxis,
@@ -14,9 +16,11 @@ import { useReducedMotion } from 'motion/react'
 export function ResultCharts({
   choices,
   participation,
+  exclusive,
 }: {
   choices: { label: string; votes: number }[]
   participation: { day: string; ballots: number }[]
+  exclusive: boolean
 }) {
   const animate = !useReducedMotion()
   return (
@@ -40,6 +44,26 @@ export function ResultCharts({
           />
         </BarChart>
       </ResponsiveContainer>
+      {exclusive && choices.some(({ votes }) => votes > 0) && (
+        <ResponsiveContainer width="100%" height={200} minWidth={0}>
+          <PieChart>
+            <Pie
+              data={choices.map((choice, index) => ({
+                ...choice,
+                fill: ['#8b72e8', '#bdaafb', '#7182dc', '#c292dc', '#5f4fbc'][
+                  index % 5
+                ],
+              }))}
+              nameKey="label"
+              dataKey="votes"
+              innerRadius={45}
+              outerRadius={75}
+              isAnimationActive={animate}
+            />
+            <Tooltip />
+          </PieChart>
+        </ResponsiveContainer>
+      )}
       {participation.length > 1 && (
         <ResponsiveContainer width="100%" height={200} minWidth={0}>
           <AreaChart data={participation}>

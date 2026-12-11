@@ -35,3 +35,9 @@ Election rows use shared ballot locks and exclusive organizer locks. Participati
 ## Live updates, reports and organizer tools
 
 Socket authorization reuses the REST result rules and checks the current JWT session. A message is scoped to one authorized result view. The event contains no totals, choices, identity or resource identifiers. CSV exports escape quotation marks and neutralize leading formula characters. Client-generated reports reuse the authorized aggregates. Invitation secrets are opaque, hashed on the server, and restricted to eligible accounts and a 48-hour window.
+
+## Dependency review on 2026-12-12
+
+The packaged-library audit used the OSV Maven API. Updated Jackson to 2.21.7, embedded Tomcat to 10.1.59, and Log4j to 2.25.5 within the existing Spring Boot 3.5 stack. [OSV batch query documentation](https://google.github.io/osv.dev/post-v1-querybatch/)
+
+Spring Framework 6.2.19 remains subject to advisories covering HTML EscapedErrors rendering, server-sent event fragment rendering, and XSLT views. This application returns JSON REST responses, uses WebSocket refresh events, and has no server-rendered XSLT views. There was no public Spring Framework 6.2.20 BOM in Maven Central at verification time. [EscapedErrors advisory](https://github.com/advisories/GHSA-549f-4rpc-3rw9), [SSE advisory](https://github.com/advisories/GHSA-j9f9-w8pj-32f8), [XSLT advisory](https://github.com/advisories/GHSA-pc63-qcmh-9cmg)

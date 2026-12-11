@@ -19,18 +19,15 @@ function Wait-ForEndpoint([string]$Url, $Job, [int]$Seconds) {
         if ($Job.State -in 'Failed', 'Completed', 'Stopped') {
             throw "Startup stopped before $Url was ready. Review the messages above."
         }
-        try {
-            $response = Invoke-WebRequest -Uri $Url -UseBasicParsing -TimeoutSec 2
-            if ($response.StatusCode -eq 200) { return }
-        } catch {
-            Start-Sleep -Seconds 1
-        }
+        curl.exe --noproxy '*' --fail --silent --max-time 2 --output NUL $Url
+        if ($LASTEXITCODE -eq 0) { return }
+        Start-Sleep -Seconds 1
     } while ([DateTime]::UtcNow -lt $deadline)
     throw "Timed out waiting for $Url."
 }
 
 try {
-    foreach ($tool in 'java.exe', 'node.exe', 'npm.cmd') {
+    foreach ($tool in 'java.exe', 'node.exe', 'npm.cmd', 'curl.exe') {
         Get-Command $tool -ErrorAction Stop | Out-Null
     }
     $databaseUrl = if ($env:DB_URL) { $env:DB_URL } else { 'jdbc:mysql://localhost:3306/votely' }
@@ -63,7 +60,7 @@ try {
         & (Join-Path $Path 'backend/start-dev.ps1') -LocalMail:$EnableLocalMail
     }
     $jobs += $backend
-    Wait-ForEndpoint 'http://localhost:8081/actuator/health' $backend 240
+    Wait-ForEndpoint 'http://127.0.0.1:8081/actuator/health' $backend 240
 
     $frontend = Start-Job -ArgumentList $root -ScriptBlock {
         param($Path)

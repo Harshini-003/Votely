@@ -103,10 +103,12 @@ function Aggregate({
   id,
   userId,
   title,
+  exclusive,
 }: {
   id: string
   userId: string
   title: string
+  exclusive: boolean
 }) {
   const live = useLiveResults('poll', id, userId)
   const [start, setStart] = useState('')
@@ -225,6 +227,7 @@ function Aggregate({
       <Suspense fallback={<Skeleton className="chart-skeleton" />}>
         <ResultCharts
           choices={query.data.options}
+          exclusive={exclusive}
           participation={query.data.participation ?? []}
         />
       </Suspense>
@@ -378,7 +381,12 @@ export function VotingPanel({ detail }: { detail: Detail }) {
         </div>
       )}
       {info.canViewResults && search.get('results') === '1' && (
-        <Aggregate id={id} userId={user.id} title={detail.poll.question} />
+        <Aggregate
+          id={id}
+          userId={user.id}
+          title={detail.poll.question}
+          exclusive={detail.maxSelections === 1}
+        />
       )}
       {detail.owner &&
         detail.resultVisibility === 'MANUAL' &&
