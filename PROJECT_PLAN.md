@@ -1,0 +1,20 @@
+# VOTELY implementation roadmap
+
+VOTELY — Every Voice Matters serves organizations running elections and creators running polls. Planning is complete when the nine documents exist and agree. Implementation begins when the user requests Phase 1.
+
+| Phase | Deliverables | Verification criteria |
+| --- | --- | --- |
+| 1. Foundation | React/Vite and Spring Boot projects, Maven Wrapper, environment templates, baseline Flyway migration, design tokens and responsive shell | Clean frontend build and wrapper verification on JDK 25 with release 21. Dedicated account connects to MySQL and Flyway applies from empty and validates on restart. Frontend can reach the health endpoint. |
+| 2. Product UI and previews | Branded public site, demo ballots, poll discovery, sample analytics, account layouts and workspace previews | Browser checks cover navigation, demo interactions, forms and responsive layouts. Build, lint and frontend tests pass. |
+| 3. Identity | Registration, email verification, sign-in, recovery, JWT access and rotated refresh sessions, User/Creator/Admin permissions | Browser sign-in and sign-out work. Invalid and expired credentials fail. Refresh replay and role revocation deny subsequent access. No client privilege escalation. |
+| 4. Polls and voting | Public and private poll creation, options, lifecycle, QR sharing, single-choice, approval and ranked voting, receipts and tally logic | Owners can publish, open and close polls. Private access is enforced. QR links resolve correctly. Concurrent submissions produce one committed ballot, rollbacks permit retry, and fixtures cover each format, including ties and exhausted rankings. |
+| 5. Organizations | Memberships, scoped election managers, candidate administration, roster import and eligibility freeze | Cross-organization reads and writes fail. Invalid roster entries produce clear errors. Only frozen eligible members vote and candidates cannot be changed after opening. |
+| 6. Live results | Policy-gated aggregate dashboard and WebSocket invalidation events | Authorized users see changes after commit. Reconnect refreshes stale data. Hidden results and expired permissions block reads and subscriptions. |
+| 7. Analytics | Turnout, participation trends and format-specific result breakdowns | Charts agree with independently counted fixtures. Withheld and low-count data stay hidden under the applicable policy. Each chart has a readable table. |
+| 8. Notifications | In-app inbox, optional email for invitation and election updates, preferences and retryable delivery | Replayed delivery jobs do not duplicate in-app messages. Failed sends retry within bounds. Notification payloads contain no ballot data. |
+| 9. AI assistance | Creator-reviewed poll drafts and result summaries from approved aggregates | Structured draft validation catches invalid output. Timeouts leave manual flows usable. Hidden results and identity data never reach the provider. |
+| 10. Reporting | Permission-checked CSV and PDF reports with accessible status and download flows | Totals match published results. CSV formula-like fields are neutralized. Expired or unauthorized downloads fail. |
+| 11. Administration | Admin dashboard, account and organization controls, audit search and retention operations | Privileged changes are auditable. Cross-tenant actions follow the documented permission model and admin users cannot retrieve confidential choices through the app. |
+| 12. Release readiness | End-to-end checks, accessibility and performance review, Java 21 runtime check, backup/restore drill and operational runbook | All release gates in TEST_PLAN.md have recorded evidence. Restored test data reconciles with stored totals and the audit history. Resolve or record remaining issues before release. |
+
+Later phases extend the previous ones. In particular, Phase 4 covers polls and Phase 5 enables organization elections. Production hosting, email delivery, AI provider, retention periods and performance budgets are decisions for the phases where they matter.

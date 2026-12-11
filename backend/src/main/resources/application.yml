@@ -1,0 +1,73 @@
+spring:
+  application:
+    name: votely
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  mail:
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${SMTP_AUTH:true}
+      mail.smtp.starttls.enable: ${SMTP_STARTTLS:true}
+      mail.smtp.starttls.required: ${SMTP_STARTTLS:true}
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    user: ${DB_MIGRATION_USERNAME}
+    password: ${DB_MIGRATION_PASSWORD}
+    clean-disabled: true
+management:
+  health:
+    mail:
+      enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      show-components: never
+server:
+  error:
+    include-message: never
+
+votely:
+  auth:
+    signing-key: ${JWT_SIGNING_KEY:}
+    issuer: ${JWT_ISSUER:votely-api}
+    audience: ${JWT_AUDIENCE:votely-web}
+    access-ttl: ${JWT_ACCESS_TTL:10m}
+    refresh-ttl: ${JWT_REFRESH_TTL:14d}
+    verification-ttl: ${EMAIL_VERIFICATION_TTL:24h}
+    reset-ttl: ${PASSWORD_RESET_TTL:30m}
+    bcrypt-strength: ${BCRYPT_STRENGTH:12}
+    secure-cookies: true
+    frontend-url: ${FRONTEND_URL:https://localhost:5173}
+    mail-from: ${SMTP_FROM:}
+    dev-mail: ${AUTH_DEV_MAIL:false}
+    dev-mail-directory: ${AUTH_DEV_MAIL_DIRECTORY:.votely-mail}
+
+logging:
+  level:
+    org.hibernate.engine.jdbc.spi.SqlExceptionHelper: OFF
+    org.springframework.web.servlet.mvc.method.annotation: INFO
+    org.springframework.web.servlet.DispatcherServlet: INFO
